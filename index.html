@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18120f">
+  <meta name="description" content="Big Lahori flavor, fresh off the grill. Explore the menu and visit Lahori Spice & Grill.">
+  <title>Lahori Spice &amp; Grill | A Taste of Lahore</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #211a16;
+      --muted: #71655c;
+      --cream: #fbf7f0;
+      --paper: #fffdf9;
+      --orange: #e85d24;
+      --orange-dark: #c94818;
+      --green: #165c3b;
+      --line: #e9ded1;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .topbar {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      width: 100%;
+      color: #fffaf4;
+    }
+
+    .nav {
+      width: min(1160px, calc(100% - 64px));
+      min-height: 88px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgb(255 255 255 / 22%);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid #ef8b53;
+      border-radius: 50%;
+      color: #ff9a61;
+      font: 20px var(--serif);
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: .01em;
+    }
+
+    .brand-name small {
+      display: block;
+      margin-top: 5px;
+      color: #f0c6a9;
+      font: 9px var(--sans);
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover { color: #ffad7d; }
+
+    .nav-links .nav-cta {
+      padding: 12px 18px;
+      border: 1px solid rgb(255 255 255 / 60%);
+      border-radius: 3px;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 680px;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgb(20 13 10 / 91%) 0%, rgb(20 13 10 / 73%) 43%, rgb(20 13 10 / 20%) 100%),
+        linear-gradient(0deg, rgb(20 13 10 / 25%), transparent 50%),
+        url("https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=2000&q=85") center 48% / cover;
+      color: #fffaf4;
+    }
+
+    .hero-content {
+      width: min(1160px, calc(100% - 64px));
+      margin: 64px auto 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 22px;
+      color: #ffad7d;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 20px;
+      font: 400 clamp(52px, 7.5vw, 88px)/.99 var(--serif);
+      letter-spacing: -.045em;
+    }
+
+    h1 span { color: #f27943; font-style: italic; }
+
+    .hero-copy {
+      max-width: 450px;
+      margin-bottom: 32px;
+      color: #e3d8d0;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 3px;
+      background: var(--orange);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .button:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .button svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 32px 0 0;
+      color: #e7d8ce;
+      font-size: 12px;
+    }
+
+    .hero-note span { color: #ffad7d; letter-spacing: .16em; }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      align-items: center;
+      gap: 32px;
+      width: min(1160px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .intro-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .intro-item strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .intro-icon { color: var(--orange); font-size: 21px; }
+
+    .intro-center {
+      padding: 0 24px;
+      border-right: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      color: var(--muted);
+      font: italic 15px/1.6 var(--serif);
+      text-align: center;
+    }
+
+    .section {
+      width: min(1160px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 96px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 35px;
+    }
+
+    .section-heading .eyebrow { margin-bottom: 12px; color: var(--orange); }
+
+    h2 {
+      margin-bottom: 0;
+      font: 400 clamp(36px, 4vw, 52px)/1.08 var(--serif);
+      letter-spacing: -.035em;
+    }
+
+    .section-lead {
+      max-width: 365px;
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .menu-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgb(65 42 27 / 9%);
+    }
+
+    .menu-card img {
+      display: block;
+      width: 100%;
+      height: 218px;
+      object-fit: cover;
+      background: #e9ded1;
+    }
+
+    .menu-info { padding: 20px 21px 22px; }
+
+    .menu-info h3 {
+      margin-bottom: 8px;
+      font: 700 20px var(--serif);
+    }
+
+    .menu-info p {
+      min-height: 40px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .menu-price {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--orange-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .menu-price strong { font-size: 17px; }
+
+    .story {
+      position: relative;
+      overflow: hidden;
+      background: #211a16;
+      color: white;
+    }
+
+    .story::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 42%;
+      height: 100%;
+      background: url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=85") center / cover;
+      content: "";
+      opacity: .56;
+      mask-image: linear-gradient(90deg, transparent, #000 30%);
+    }
+
+    .story-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1160px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 82px 0;
+    }
+
+    .story-copy { max-width: 570px; }
+    .story h2 { margin-bottom: 20px; }
+    .story .eyebrow { color: #ffad7d; }
+    .story-copy p:last-child {
+      max-width: 480px;
+      margin-bottom: 0;
+      color: #d3c7bf;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .visit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .visit .eyebrow { color: var(--orange); }
+    .visit-copy > p {
+      max-width: 420px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .hours {
+      padding: 28px 30px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .hours h3 {
+      margin-bottom: 20px;
+      font: 700 21px var(--serif);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hours-row:last-child { padding-bottom: 0; border-bottom: 0; }
+    .hours-row strong { color: var(--ink); font-weight: 600; text-align: right; }
+    .hours-row .closed { color: var(--orange-dark); }
+
+    .footer {
+      padding: 28px 0;
+      background: #18120f;
+      color: #d3c7bf;
+    }
+
+    .footer-inner {
+      display: flex;
+      width: min(1160px, calc(100% - 64px));
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 0 auto;
+      font-size: 11px;
+    }
+
+    .footer a { color: #ffad7d; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .nav, .hero-content, .section, .story-inner, .footer-inner { width: min(100% - 40px, 560px); }
+      .nav { min-height: 74px; }
+      .nav-links { gap: 18px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .brand-mark { width: 38px; height: 38px; }
+      .hero { min-height: 620px; background-position: 58% center; }
+      .hero-content { margin-top: 54px; }
+      .intro {
+        grid-template-columns: 1fr 1fr;
+        width: min(100% - 40px, 560px);
+        gap: 20px;
+      }
+      .intro-center { display: none; }
+      .intro-item { justify-content: flex-start; }
+      .section { padding: 70px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+      .menu-card img { height: 175px; }
+      .menu-info { padding: 17px; }
+      .menu-info h3 { font-size: 18px; }
+      .story::after { width: 60%; opacity: .28; }
+      .story-inner { padding: 66px 0; }
+      .visit { grid-template-columns: 1fr; gap: 32px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 460px) {
+      .hero { min-height: 590px; }
+      h1 { font-size: 56px; }
+      .hero-copy { max-width: 330px; font-size: 14px; }
+      .brand-name { font-size: 17px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-card img { height: 220px; }
+      .menu-info p { min-height: auto; }
+      .hours { padding: 24px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Lahori Spice and Grill home">
+        <span class="brand-mark" aria-hidden="true">ل</span>
+        <span class="brand-name">Lahori Spice &amp; Grill<small>A taste of Lahore</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#menu">Our Menu</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Find Us</a>
+        <a class="nav-cta" href="#menu">Explore Menu</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Authentic Lahori flavour</p>
+        <h1 id="hero-title">A little fire.<br>A lot of <span>flavour.</span></h1>
+        <p class="hero-copy">From the first sizzle on the grill to the last bite of naan, get a true taste of Lahore made fresh and served with heart.</p>
+        <a class="button" href="#menu">Discover the menu <span aria-hidden="true">→</span></a>
+        <p class="hero-note"><span aria-hidden="true">✦ ✦ ✦</span> Made fresh. Shared with love.</p>
+      </div>
+    </section>
+
+    <section class="intro" aria-label="What makes us special">
+      <div class="intro-item">
+        <span class="intro-icon" aria-hidden="true">✺</span>
+        <span><strong>Fresh off the grill</strong>Smoky, sizzling, unforgettable</span>
+      </div>
+      <p class="intro-center">“Good food brings everyone to the same table.”</p>
+      <div class="intro-item">
+        <span class="intro-icon" aria-hidden="true">♨</span>
+        <span><strong>Spiced the Lahori way</strong>Bold flavours, honest ingredients</span>
+      </div>
+    </section>
+
+    <section class="section" id="menu" aria-labelledby="menu-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Straight from our kitchen</p>
+          <h2 id="menu-title">The favourites</h2>
+        </div>
+        <p class="section-lead">Big on flavour, made to be shared. Here are a few of the dishes our guests come back for.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80" alt="Rich, slow-cooked chicken karahi" loading="lazy">
+          <div class="menu-info">
+            <h3>Chicken Karahi</h3>
+            <p>Wok-tossed with ripe tomatoes, ginger, green chilli and our house spices.</p>
+            <div class="menu-price"><span>Full karahi</span><strong>Rs. 1,850</strong></div>
+          </div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Char-grilled seekh kebabs" loading="lazy">
+          <div class="menu-info">
+            <h3>Seekh Kebab</h3>
+            <p>Juicy minced beef kebabs, char-grilled and served with chutney.</p>
+            <div class="menu-price"><span>Four pieces</span><strong>Rs. 950</strong></div>
+          </div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80" alt="Traditional chicken biryani with fragrant rice" loading="lazy">
+          <div class="menu-info">
+            <h3>Chicken Biryani</h3>
+            <p>Fragrant basmati layered with tender chicken and warming whole spices.</p>
+            <div class="menu-price"><span>Per plate</span><strong>Rs. 650</strong></div>
+          </div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80" alt="Smoky chicken tikka fresh from the grill" loading="lazy">
+          <div class="menu-info">
+            <h3>Chicken Tikka</h3>
+            <p>Yoghurt-marinated, kissed by charcoal and finished with lemon.</p>
+            <div class="menu-price"><span>Full portion</span><strong>Rs. 1,100</strong></div>
+          </div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=800&q=80" alt="Soft, freshly baked naan bread" loading="lazy">
+          <div class="menu-info">
+            <h3>Garlic Naan</h3>
+            <p>Soft, tandoor-baked naan brushed with butter and fresh garlic.</p>
+            <div class="menu-price"><span>Each</span><strong>Rs. 180</strong></div>
+          </div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="A slice of rich chocolate dessert cake" loading="lazy">
+          <div class="menu-info">
+            <h3>Shahi Tukray</h3>
+            <p>A royal finish: golden bread, creamy rabri and a hint of cardamom.</p>
+            <div class="menu-price"><span>Per serving</span><strong>Rs. 450</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="story-inner">
+        <div class="story-copy">
+          <p class="eyebrow">A tradition of togetherness</p>
+          <h2 id="story-title">The soul of Lahore,<br>served with love.</h2>
+          <p>We believe the best meals are the ones that bring people closer. Inspired by Lahore's lively food streets and time-honoured recipes, every dish is cooked with generous spice, fresh ingredients and a little extra love.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section visit" id="visit" aria-labelledby="visit-title">
+      <div class="visit-copy">
+        <p class="eyebrow">Come hungry, leave happy</p>
+        <h2 id="visit-title">Your table<br>is waiting.</h2>
+        <p>Drop in for a laid-back lunch or gather your favourite people for dinner. We’d love to welcome you.</p>
+        <a class="button" style="margin-top: 24px; background: var(--green);" href="https://wa.me/?text=Hi%20Lahori%20Spice%20%26%20Grill%2C%20I%27d%20like%20to%20ask%20about%20a%20table." target="_blank" rel="noopener noreferrer" aria-label="Contact Lahori Spice and Grill on WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.85 11.85 0 0 0 12.08 0C5.5 0 .14 5.35.14 11.94c0 2.1.55 4.15 1.6 5.96L.04 24l6.26-1.64a11.93 11.93 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.5-8.41ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.9-9.9a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.46-4.45 9.9-9.91 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.49.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/></svg>
+          Chat with us on WhatsApp
+        </a>
+      </div>
+      <div class="hours" aria-label="Opening hours">
+        <h3>Opening hours</h3>
+        <div class="hours-row"><span>Monday – Thursday</span><strong>12:00 pm – 11:00 pm</strong></div>
+        <div class="hours-row"><span>Friday – Saturday</span><strong>12:00 pm – 12:00 am</strong></div>
+        <div class="hours-row"><span>Sunday</span><strong>12:00 pm – 11:00 pm</strong></div>
+        <div class="hours-row"><span>Public holidays</span><strong>Call ahead</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Lahori Spice &amp; Grill. Made with a little extra spice.</span>
+      <span>Questions or reservations? <a href="https://wa.me/?text=Hi%20Lahori%20Spice%20%26%20Grill%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></span>
+    </div>
+  </footer>
+</body>
+</html>
