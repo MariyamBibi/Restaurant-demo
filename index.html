@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#18120f">
   <meta name="description" content="Big Lahori flavor, fresh off the grill. Explore the menu and visit Lahori Spice & Grill.">
+  <link rel="icon" type="image/png" href="logo.png">
   <title>Lahori Spice &amp; Grill | A Taste of Lahore</title>
   <style>
     :root {
@@ -61,15 +62,12 @@
       text-decoration: none;
     }
 
-    .brand-mark {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      border: 1px solid #ef8b53;
+    .brand-logo {
+      display: block;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      color: #ff9a61;
-      font: 20px var(--serif);
+      object-fit: cover;
     }
 
     .brand-name {
@@ -422,7 +420,6 @@
       .nav { min-height: 74px; }
       .nav-links { gap: 18px; }
       .nav-links a:not(.nav-cta) { display: none; }
-      .brand-mark { width: 38px; height: 38px; }
       .hero { min-height: 620px; background-position: 58% center; }
       .hero-content { margin-top: 54px; }
       .intro {
@@ -467,7 +464,7 @@
   <header class="topbar">
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#" aria-label="Lahori Spice and Grill home">
-        <span class="brand-mark" aria-hidden="true">ل</span>
+        <img class="brand-logo" src="logo.png" alt="">
         <span class="brand-name">Lahori Spice &amp; Grill<small>A taste of Lahore</small></span>
       </a>
       <div class="nav-links">
